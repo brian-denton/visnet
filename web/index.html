@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VisNet — Traffic Mandala</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<header id="topbar" class="glass">
+  <div class="brand">VisNet<span class="brand-sub">traffic mandala</span></div>
+  <div class="meta">
+    <span class="iface" id="ifaceLabel">&mdash;</span>
+    <span class="badge demo hidden" id="demoBadge">demo</span>
+    <span class="badge sim hidden" id="simBadge">simulated data</span>
+  </div>
+  <div class="counters">
+    <div class="counter"><span class="val" id="cIn">0 B/s</span><span class="key">in</span></div>
+    <div class="counter"><span class="val" id="cOut">0 B/s</span><span class="key">out</span></div>
+    <div class="counter"><span class="val" id="cPps">0</span><span class="key">pkt/s</span></div>
+    <div class="counter"><span class="val" id="cFlows">0</span><span class="key">flows</span></div>
+  </div>
+  <div class="conn" id="conn" data-state="connecting">
+    <span class="conn-dot"></span><span class="conn-text" id="connText">connecting&hellip;</span>
+  </div>
+</header>
+
+<aside id="talkers" class="glass">
+  <h2>Top talkers</h2>
+  <ul id="talkerList"></ul>
+</aside>
+
+<aside id="inspector" class="glass hidden"></aside>
+
+<div id="legend" class="glass"></div>
+<div id="tooltip" class="glass hidden"></div>
+
+<section id="stream" class="glass" aria-label="Data stream">
+  <div class="stream-head">
+    <span class="stream-title">DATA STREAM</span>
+    <span class="stream-rate"><b id="streamRate">0</b><span class="stream-rate-k">samp/s</span></span>
+    <span class="stream-spacer"></span>
+    <button id="streamPause" class="stream-btn" type="button" aria-pressed="false" title="Freeze scroll (buffers keep filling)">
+      <span class="stream-btn-ico">&#10073;&#10073;</span><span class="stream-btn-lbl">pause</span>
+    </button>
+    <button id="streamCollapse" class="stream-btn stream-btn-collapse" type="button" title="Collapse panel" aria-expanded="true">
+      <span class="stream-caret">&#9662;</span>
+    </button>
+  </div>
+  <div class="stream-wrap">
+    <canvas id="streamCanvas"></canvas>
+  </div>
+  <div class="stream-hex" id="streamHex"><span class="stream-hex-wait">awaiting payloads&hellip;</span></div>
+  <div class="stream-strip"><canvas id="streamStrip"></canvas></div>
+</section>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
